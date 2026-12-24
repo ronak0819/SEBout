@@ -6,41 +6,234 @@
   <title>SEBout – Safe Exam Browser 3.10.3 Runtime Patcher for Windows</title>
   <meta name="description" content="SEBout is a free, open-source Windows runtime patcher for Safe Exam Browser 3.10.3. Enable application switching, Windows shortcuts, clipboard access, and screen capture without modifying SEB files on disk.">
   <link rel="canonical" href="https://ronak0819.github.io/SEBout/">
+  <style>
+    :root {
+      --bg: #f6f8fa;
+      --card-bg: #ffffff;
+      --text: #1f2328;
+      --muted: #59636e;
+      --border: #d1d9e0;
+      --primary: #0969da;
+      --primary-hover: #0550ae;
+      --secondary-bg: #f3f4f6;
+      --secondary-hover: #e5e7eb;
+      --accent-bg: #ddf4ff;
+      --accent-text: #0969da;
+      --notice-bg: #fff8c5;
+      --notice-border: #d4a72c;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #0d1117;
+        --card-bg: #161b22;
+        --text: #e6edf3;
+        --muted: #8d96a0;
+        --border: #30363d;
+        --primary: #2f81f7;
+        --primary-hover: #58a6ff;
+        --secondary-bg: #21262d;
+        --secondary-hover: #30363d;
+        --accent-bg: rgba(56, 139, 253, 0.15);
+        --accent-text: #58a6ff;
+        --notice-bg: rgba(187, 128, 9, 0.15);
+        --notice-border: #9e6a03;
+      }
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      padding: 2rem 1rem;
+    }
+
+    main {
+      max-width: 720px;
+      margin: 0 auto;
+      background-color: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 2.5rem;
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.06);
+    }
+
+    header {
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 1.75rem;
+      margin-bottom: 2rem;
+    }
+
+    h1 {
+      font-size: 2.25rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      margin-bottom: 0.5rem;
+    }
+
+    .subtitle {
+      font-size: 1.1rem;
+      font-weight: 600;
+      color: var(--text);
+      margin-bottom: 0.75rem;
+    }
+
+    .description {
+      color: var(--muted);
+      margin-bottom: 1.5rem;
+    }
+
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+    }
+
+    .btn {
+      display: inline-block;
+      padding: 0.65rem 1.25rem;
+      border-radius: 8px;
+      font-weight: 600;
+      font-size: 0.95rem;
+      text-decoration: none;
+      transition: background-color 0.2s ease, transform 0.1s ease;
+    }
+
+    .btn:active {
+      transform: translateY(1px);
+    }
+
+    .btn-primary {
+      background-color: var(--primary);
+      color: #ffffff;
+    }
+
+    .btn-primary:hover {
+      background-color: var(--primary-hover);
+    }
+
+    .btn-secondary {
+      background-color: var(--secondary-bg);
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+
+    .btn-secondary:hover {
+      background-color: var(--secondary-hover);
+    }
+
+    section {
+      margin-bottom: 2rem;
+    }
+
+    h2 {
+      font-size: 1.25rem;
+      font-weight: 600;
+      margin-bottom: 0.85rem;
+      color: var(--text);
+    }
+
+    ul {
+      list-style: none;
+      display: grid;
+      gap: 0.6rem;
+    }
+
+    ul li {
+      position: relative;
+      padding: 0.65rem 0.9rem 0.65rem 2.2rem;
+      background-color: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-size: 0.95rem;
+    }
+
+    ul li::before {
+      content: "✓";
+      position: absolute;
+      left: 0.85rem;
+      color: var(--primary);
+      font-weight: 700;
+    }
+
+    .requirements-list {
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    }
+
+    .requirements-list li::before {
+      content: "•";
+    }
+
+    .disclaimer {
+      background-color: var(--notice-bg);
+      border-left: 4px solid var(--notice-border);
+      padding: 0.9rem 1rem;
+      border-radius: 6px;
+      font-size: 0.9rem;
+      color: var(--text);
+      margin-top: 1.5rem;
+    }
+
+    @media (max-width: 520px) {
+      main {
+        padding: 1.5rem;
+      }
+
+      h1 {
+        font-size: 1.75rem;
+      }
+
+      .btn {
+        width: 100%;
+        text-align: center;
+      }
+    }
+  </style>
 </head>
 <body>
   <main>
-    <h1>SEBout</h1>
-    <p><strong>Free, open-source Windows runtime patcher for Safe Exam Browser 3.10.3.</strong></p>
+    <header>
+      <h1>SEBout</h1>
+      <p class="subtitle">Free, open-source Windows runtime patcher for Safe Exam Browser 3.10.3.</p>
+      <p class="description">
+        SEBout modifies SEB's behaviour while it is running
+        without changing the original SEB files on disk.
+      </p>
+      <div class="actions">
+        <a class="btn btn-primary" href="https://github.com/ronak0819/SEBout/releases/latest">Download SEBout</a>
+        <a class="btn btn-secondary" href="https://github.com/ronak0819/SEBout">View source code on GitHub</a>
+      </div>
+    </header>
 
-    <p>
-      SEBout modifies SEB's behaviour while it is running without changing
-      the original SEB files on disk.
-    </p>
+    <section>
+      <h2>Features</h2>
+      <ul>
+        <li>Disables SEB kiosk mode and restricted desktop isolation</li>
+        <li>Restores Windows application switching and keyboard shortcuts</li>
+        <li>Allows additional applications</li>
+        <li>Unblocks clipboard access</li>
+        <li>Allows screenshots and screen sharing</li>
+        <li>Supports remote sessions</li>
+      </ul>
+    </section>
 
-    <p>
-      <a href="https://github.com/ronak0819/SEBout/releases/latest">Download SEBout</a>
-      |
-      <a href="https://github.com/ronak0819/SEBout">View source code on GitHub</a>
-    </p>
+    <section>
+      <h2>Requirements</h2>
+      <ul class="requirements-list">
+        <li>Windows</li>
+        <li>Safe Exam Browser 3.10.3</li>
+        <li>Administrator privileges</li>
+      </ul>
+    </section>
 
-    <h2>Features</h2>
-    <ul>
-      <li>Disables SEB kiosk mode and restricted desktop isolation</li>
-      <li>Restores Windows application switching and keyboard shortcuts</li>
-      <li>Allows additional applications</li>
-      <li>Unblocks clipboard access</li>
-      <li>Allows screenshots and screen sharing</li>
-      <li>Supports remote sessions</li>
-    </ul>
-
-    <h2>Requirements</h2>
-    <ul>
-      <li>Windows</li>
-      <li>Safe Exam Browser 3.10.3</li>
-      <li>Administrator privileges</li>
-    </ul>
-
-    <p>
+    <p class="disclaimer">
       Use only where permitted by your examination provider.
       SEBout is not an official Safe Exam Browser release.
     </p>
