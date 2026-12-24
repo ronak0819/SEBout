@@ -22,12 +22,12 @@ SEBout is a runtime patcher for **Safe Exam Browser 3.10.3** on Windows. It modi
 
 ## Download
 
-The prebuilt executables are available in the [`injector`](injector/) directory:
+Download the latest version from the **[Releases page](https://github.com/ronak0819/SEBout/releases/latest)**.
 
 | Executable | Description |
 | --- | --- |
-| [`sebout.exe`](injector/sebout.exe) | Terminal version that displays startup and injection status messages. Recommended for first-time use and troubleshooting. |
-| [`sebout_no_terminal.exe`](injector/sebout_no_terminal.exe) | Runs without a terminal window. |
+| [Download `sebout.exe`](https://github.com/ronak0819/SEBout/releases/latest/download/sebout.exe) | Terminal version that displays startup and injection status messages. Recommended for first-time use and troubleshooting. |
+| [Download `sebout_no_terminal.exe`](https://github.com/ronak0819/SEBout/releases/latest/download/sebout_no_terminal.exe) | Runs without a terminal window. |
 
 ## Quick Start
 
